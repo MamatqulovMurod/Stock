@@ -15,7 +15,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-        options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Stock API", Version = "v1" });

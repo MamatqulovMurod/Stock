@@ -10,20 +10,25 @@ namespace Stock.Application.Services
 {
     public class ProductService(ApplicationDbContext dbContext) : IProductService
     {
-        public async  Task AddAsync(ProductRequest request)
+        public async  Task<ProductResponse> CreateAsync(ProductRequest request)
         {
             var product = new Product
             {
                 Name = request.Name,
                 Price = request.Price,
-
-
             };
             dbContext.Products.Add(product);
             await dbContext.SaveChangesAsync();
+
+            return new ProductResponse
+            {
+                Name = request.Name,
+                Price = request.Price,
+            };
+
         }
 
-        public async Task DeleteAsync(long id)
+        public async Task<ProductResponse> DeleteAsync(long id)
         {
             var product = await dbContext.Products.FirstOrDefaultAsync(c => c.Id == id);
             if (product == null)
@@ -31,6 +36,12 @@ namespace Stock.Application.Services
 
             dbContext.Products.Remove(product);
             await dbContext.SaveChangesAsync();
+
+            return new ProductResponse
+            {
+                Id = product.Id,
+                Name = product.Name,
+            };
         }
 
         public async Task<List<ProductResponse>> GetAllAsync()
@@ -58,8 +69,7 @@ namespace Stock.Application.Services
             };
 
         }
-
-        public async Task UpdateAsync(long id, ProductRequest request)
+        public async Task<ProductResponse> UpdateAsync(long id, ProductRequest request)
         {
             var products = await dbContext.Products.FirstOrDefaultAsync(c => c.Id == id);
             if(products == null)
@@ -67,6 +77,14 @@ namespace Stock.Application.Services
             products.Name = request.Name;
 
             await dbContext.SaveChangesAsync();
+
+            return new ProductResponse
+            {
+                Id = products.Id,
+                Name = products.Name,
+            };
         }
+
+        
     }
 }

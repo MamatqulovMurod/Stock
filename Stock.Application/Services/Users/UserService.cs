@@ -7,7 +7,7 @@ namespace Stock.Application.Services.Users
 {
     public class UserService(ApplicationDbContext dbContext) : IUserService
     {
-        public async Task AddAcync(UserRequest request)
+        public async Task<UserResponse> CreateAsync(UserRequest request)
         {
             var user = new User
             {
@@ -15,9 +15,15 @@ namespace Stock.Application.Services.Users
             };
             dbContext.Users.Add(user);
             await dbContext.SaveChangesAsync();
+
+            return new UserResponse
+            {
+                Id = request.Id,
+                Name = request.Name,
+            };
         }
 
-        public async  Task DeleteAsync(long id)
+        public async  Task<UserResponse> DeleteAsync(long id)
         {
             var user = await dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
             if(user == null)
@@ -25,6 +31,12 @@ namespace Stock.Application.Services.Users
 
             dbContext.Users.Remove(user);
             await dbContext.SaveChangesAsync();
+
+            return new UserResponse
+            {
+                Id = user.Id,
+                Name = user.Name,
+            };
         }
 
         public async  Task<List<UserResponse>> GetAllAsync()
@@ -51,7 +63,7 @@ namespace Stock.Application.Services.Users
             };
         }
 
-        public async  Task UpdateAsync(long id, UserRequest request)
+        public async  Task<UserResponse> UpdateAsync(long id, UserRequest request)
         {
             var user = await dbContext.Users.FirstOrDefaultAsync(x => x.Id == id);
             if(user == null)
@@ -59,6 +71,13 @@ namespace Stock.Application.Services.Users
             user.Name = request.Name;
 
             await dbContext.SaveChangesAsync();
+
+            return new UserResponse
+            {
+                Id = user.Id,
+                Name = user.Name,
+            };
         }
+       
     }
 }

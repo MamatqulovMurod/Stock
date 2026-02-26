@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Stock.Application.Services.Stocks.Contracts;
 
 namespace Stock.Application.Services.Stocks
 {
-    internal interface IStockService
+    public interface IStockService
     {
+        Task<StockResponse> CreateAsync(StockRequest request);
+        Task<StockResponse> UpdateAsync(long id, StockRequest request);
+        Task<StockResponse> DeleteAsync(long id);
+        Task<StockResponse> GetAllAsync();
+        Task<StockResponse> GetByIdAsync(long id);
     }
 }

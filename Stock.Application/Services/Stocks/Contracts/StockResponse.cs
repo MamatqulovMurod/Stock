@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Stock.Application.Services.Stocks.Contracts
+﻿namespace Stock.Application.Services.Stocks.Contracts
 {
-    internal class StockResponse
+    public record StockResponse
     {
+        public long Id { get; set; } = default!;
+        public string Name { get; set; } = default!;
     }
 }

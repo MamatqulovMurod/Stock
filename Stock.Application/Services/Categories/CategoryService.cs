@@ -19,7 +19,6 @@ public class CategoryService(ApplicationDbContext dbContext) : ICategoryService
 
         return new CategoryResponse
         {
-            Id = category.Id,
             Name = category.Name,
         };
     }
