@@ -13,9 +13,10 @@ namespace Stock.Application.Services
         public async  Task<ProductResponse> CreateAsync(ProductRequest request)
         {
             var product = new Product
-            {
+            {   
                 Name = request.Name,
                 Price = request.Price,
+                CategoryId = request.CategoryId,
             };
             dbContext.Products.Add(product);
             await dbContext.SaveChangesAsync();
@@ -24,6 +25,7 @@ namespace Stock.Application.Services
             {
                 Name = request.Name,
                 Price = request.Price,
+                CategoryId = request.CategoryId,
             };
 
         }

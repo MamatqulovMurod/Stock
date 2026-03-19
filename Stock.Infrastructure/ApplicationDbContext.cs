@@ -11,7 +11,7 @@ namespace Stock.Infrastructure
         public DbSet<User> Users { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
-        public DbSet<Stocks> Stocks { get; set; }
+        public DbSet<Domain.Entities.Stock> Stocks { get; set; }
         public DbSet<StockProduct> StockProducts { get; set; }
 
     }

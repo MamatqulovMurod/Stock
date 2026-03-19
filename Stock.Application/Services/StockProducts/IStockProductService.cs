@@ -9,7 +9,5 @@ namespace Stock.Application.Services.StockProducts
         Task DeleteAsync(long id);
         Task<List<StockProductResponse>> GetAllAsync();
         Task<StockProductResponse> GetByIdAsync(long id);
-
-            
     }
 }

@@ -29,6 +29,7 @@ public class CategoryService(ApplicationDbContext dbContext) : ICategoryService
         if (category == null)
             throw new Exception($"Category not found with given Id {id} ");
 
+
         dbContext.Categories.Remove(category);
         await dbContext.SaveChangesAsync();
 
